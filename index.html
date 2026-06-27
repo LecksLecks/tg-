@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none';">
 <title>SMC Полный курс — 6 уроков</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap');
@@ -1515,11 +1516,11 @@ function vq(prefix, qIdx, chosen, correct, explanation) {
 // SIMULATOR
 // ══════════════════════════════════════════
 function calcSim() {
-  const dep=parseFloat(document.getElementById('simDeposit').value)||1000;
-  const riskPct=parseFloat(document.getElementById('simRisk').value)||1;
-  const entry=parseFloat(document.getElementById('simEntry').value)||0;
-  const stop=parseFloat(document.getElementById('simStop').value)||0;
-  if(!entry||!stop||entry===stop) return;
+  const dep=Math.max(0, Math.min(parseFloat(document.getElementById('simDeposit').value)||1000, 1e9));
+  const riskPct=Math.max(0.01, Math.min(parseFloat(document.getElementById('simRisk').value)||1, 100));
+  const entry=Math.max(0, parseFloat(document.getElementById('simEntry').value)||0);
+  const stop=Math.max(0, parseFloat(document.getElementById('simStop').value)||0);
+  if(!entry||!stop||entry===stop||!isFinite(dep)||!isFinite(riskPct)||!isFinite(entry)||!isFinite(stop)) return;
   const riskUSD=dep*riskPct/100;
   const diff=Math.abs(entry-stop);
   const size=riskUSD/diff;
@@ -1654,18 +1655,24 @@ function renderExamQ(lessonIdx) {
   if(state.q >= questions.length){ showExamResult(lessonIdx); return; }
   const q = questions[state.q];
   const letters = ['A','B','C','D'];
-  area.innerHTML = `
-    <div class="q-card">
-      <div class="q-head">
-        <span class="q-num">Вопрос ${state.q+1} / ${questions.length}</span>
-        <span class="q-score">✓ ${state.score} правильных</span>
-      </div>
-      <div class="q-text">${q.q}</div>
-      <div class="q-opts">
-        ${q.o.map((o,i)=>`<button class="q-opt" onclick="answerQ(${lessonIdx},${i})" id="l${lessonIdx}qo${i}"><span class="q-letter">${letters[i]}</span><span>${o}</span></button>`).join('')}
-      </div>
-      <div class="q-exp" id="l${lessonIdx}qexp">${q.e}</div>
-    </div>`;
+  area.textContent = '';
+  const card = document.createElement('div'); card.className = 'q-card';
+  const head = document.createElement('div'); head.className = 'q-head';
+  const num = document.createElement('span'); num.className = 'q-num'; num.textContent = 'Вопрос '+(state.q+1)+' / '+questions.length;
+  const score = document.createElement('span'); score.className = 'q-score'; score.textContent = '✓ '+state.score+' правильных';
+  head.appendChild(num); head.appendChild(score); card.appendChild(head);
+  const txt = document.createElement('div'); txt.className = 'q-text'; txt.textContent = q.q; card.appendChild(txt);
+  const opts = document.createElement('div'); opts.className = 'q-opts';
+  q.o.forEach(function(o,i){
+    const btn = document.createElement('button'); btn.className = 'q-opt'; btn.id = 'l'+lessonIdx+'qo'+i;
+    btn.addEventListener('click', function(){ answerQ(lessonIdx, i); });
+    const letter = document.createElement('span'); letter.className = 'q-letter'; letter.textContent = letters[i];
+    const text = document.createElement('span'); text.textContent = o;
+    btn.appendChild(letter); btn.appendChild(text); opts.appendChild(btn);
+  });
+  card.appendChild(opts);
+  const exp = document.createElement('div'); exp.className = 'q-exp'; exp.id = 'l'+lessonIdx+'qexp'; exp.textContent = q.e;
+  card.appendChild(exp); area.appendChild(card);
 }
 
 function answerQ(lessonIdx, chosen) {
@@ -1688,7 +1695,7 @@ function answerQ(lessonIdx, chosen) {
 }
 
 function showExamResult(lessonIdx) {
-  document.getElementById('l'+lessonIdx+'examArea').innerHTML='';
+  document.getElementById('l'+lessonIdx+'examArea').textContent='';
   const r = document.getElementById('l'+lessonIdx+'examResult');
   r.style.display='block';
   const sc = examState[lessonIdx].score;
@@ -1703,19 +1710,28 @@ function showExamResult(lessonIdx) {
   if(passed && lessonIdx<5) {
     document.querySelectorAll('.lnav-btn')[lessonIdx].classList.add('done');
   }
-  r.innerHTML=`
-    <div class="card">
-      <div class="result">
-        <div class="big" style="color:${clr}">${sc}/${total}</div>
-        <div class="stars">${stars}</div>
-        <div class="verdict">${verdict}</div>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
-          <button class="btn" onclick="startExam(${lessonIdx})" style="background:var(--surface2);">Пройти заново ↻</button>
-          ${passed && lessonIdx<5 ? `<button class="btn g" onclick="showLesson(${lessonIdx+1})">Урок ${lessonIdx+2} →</button>` : ''}
-          ${passed && lessonIdx===5 ? `<button class="btn g" onclick="showLesson(0)">С начала 🔄</button>` : ''}
-        </div>
-      </div>
-    </div>`;
+  r.textContent='';
+  const card = document.createElement('div'); card.className = 'card';
+  const result = document.createElement('div'); result.className = 'result';
+  const big = document.createElement('div'); big.className = 'big'; big.style.color = clr; big.textContent = sc+'/'+total;
+  const starsEl = document.createElement('div'); starsEl.className = 'stars'; starsEl.textContent = stars;
+  const verdictEl = document.createElement('div'); verdictEl.className = 'verdict'; verdictEl.textContent = verdict;
+  result.appendChild(big); result.appendChild(starsEl); result.appendChild(verdictEl);
+  const btns = document.createElement('div'); btns.style.cssText = 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;';
+  const retryBtn = document.createElement('button'); retryBtn.className = 'btn'; retryBtn.style.background = 'var(--surface2)'; retryBtn.textContent = 'Пройти заново ↻';
+  retryBtn.addEventListener('click', function(){ startExam(lessonIdx); });
+  btns.appendChild(retryBtn);
+  if(passed && lessonIdx<5){
+    const nextBtn = document.createElement('button'); nextBtn.className = 'btn g'; nextBtn.textContent = 'Урок '+(lessonIdx+2)+' →';
+    nextBtn.addEventListener('click', function(){ showLesson(lessonIdx+1); });
+    btns.appendChild(nextBtn);
+  }
+  if(passed && lessonIdx===5){
+    const againBtn = document.createElement('button'); againBtn.className = 'btn g'; againBtn.textContent = 'С начала 🔄';
+    againBtn.addEventListener('click', function(){ showLesson(0); });
+    btns.appendChild(againBtn);
+  }
+  result.appendChild(btns); card.appendChild(result); r.appendChild(card);
 }
 
 // Init
