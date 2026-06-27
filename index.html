@@ -212,10 +212,62 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
 .sim-stat .sl{font-size:0.75rem;color:var(--text3);font-family:'IBM Plex Mono',monospace;}
 .sim-stat .sv{font-size:1.1rem;font-weight:700;font-family:'IBM Plex Mono',monospace;margin-top:2px;}
 
+/* ── SHARED UTILITIES ── */
+.ind-card{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:15px;margin-bottom:9px;}
+.ind-title{font-weight:700;color:#fff;font-size:0.93rem;}
+.ind-type{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;margin:3px 0;}
+.text-sm{font-size:0.84rem;color:var(--text2);}
+.text-sm-desc{font-size:0.86rem;color:var(--text2);margin-top:6px;}
+.text-sm-note{font-size:0.85rem;color:var(--text2);margin-top:6px;}
+.mono-label{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:700;}
+.info-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.info-box-surface{background:var(--bg2);border:1px solid var(--border2);border-radius:11px;padding:16px;margin:12px 0;}
+.session-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.session-card.london{border-top:3px solid var(--accent);}
+.session-card.ny{border-top:3px solid var(--bull);}
+.session-card.asia{border-top:3px solid var(--warn);}
+.session-title{font-weight:700;color:#fff;}
+.session-note{font-size:0.85rem;font-weight:600;margin-top:6px;}
+.tsummary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:0.82rem;margin-bottom:14px;}
+.tsummary-item{background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);}
+.tsummary-label{color:var(--text3);font-size:0.72rem;}
+.tsummary-val{font-weight:700;}
+.fb-item{border-radius:9px;padding:12px;}
+.fb-err{background:var(--bear-bg);border:1px solid #ef444420;}
+.fb-ok{background:var(--bull-bg);border:1px solid #22c55e20;}
+.fb-warn{background:var(--warn-bg);border:1px solid #f59e0b20;}
+.psych-res{border-radius:7px;padding:9px 13px;font-size:0.84rem;}
+.psych-bad{background:var(--bear-bg);margin:6px 0;}
+.psych-good{background:var(--bull-bg);}
+.mistake-label{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--bear);font-weight:700;}
+.mistake-title{display:block;color:#fff;margin-top:3px;}
+.mistake-text{font-size:0.83rem;color:var(--text2);}
+.exam-intro{text-align:center;padding:36px;}
+.viz-result{display:none;text-align:center;padding:18px;background:var(--surface2);border-radius:12px;border:1px solid var(--border);margin-top:14px;}
+.viz-num{font-family:'IBM Plex Mono',monospace;font-size:2.2rem;font-weight:800;}
+.viz-msg{color:var(--text2);margin-top:6px;}
+.grid-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.vstack{display:flex;flex-direction:column;gap:10px;margin:14px 0;}
+.vstack-sm{display:flex;flex-direction:column;gap:8px;margin:12px 0;}
+.trend-bull{padding:12px;background:var(--bull-bg);border-radius:9px;border:1px solid #22c55e20;}
+.trend-bear{padding:12px;background:var(--bear-bg);border-radius:9px;border:1px solid #ef444420;}
+.do-box{background:var(--bull-bg);border-radius:10px;padding:14px;border:1px solid #22c55e20;}
+.dont-box{background:var(--bear-bg);border-radius:10px;padding:14px;border:1px solid #ef444420;}
+.do-title{font-weight:700;color:var(--bull);margin-bottom:8px;}
+.dont-title{font-weight:700;color:var(--bear);margin-bottom:8px;}
+.act-list{font-size:0.84rem;padding-left:16px;color:var(--text2);line-height:1.9;}
+.trade-badge{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:700;padding:4px 10px;border-radius:20px;}
+.trade-badge.bull{color:var(--bull);background:#22c55e20;}
+.trade-badge.bear{color:var(--bear);background:#ef444420;}
+.trade-badge.warn{color:var(--warn);background:#f59e0b20;}
+.analogy-box{background:var(--bg2);border:1px solid var(--border2);border-radius:11px;padding:16px;margin:12px 0;}
+.analogy-label{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--purple);margin-bottom:6px;}
+.formula-box{background:var(--bg2);border:2px solid var(--accent);border-radius:14px;padding:20px;text-align:center;margin:16px 0;}
+
 @media(max-width:600px){
   .wrap{padding:8px;}
   .card{padding:18px;}
-  .diff-row,.mistake-body,.sim-row{grid-template-columns:1fr;}
+  .diff-row,.mistake-body,.sim-row,.grid-2col{grid-template-columns:1fr;}
   .lnav{padding:10px;}
   .lnav-btn{padding:7px 10px;}
 }
@@ -270,16 +322,16 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
     <div class="card">
       <h2>📐 Рыночная структура — основа всего</h2>
       <p>Представь лестницу. В <strong>восходящем тренде</strong> она идёт вверх — каждая ступенька выше предыдущей. В <strong>нисходящем</strong> — вниз.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;">
-        <div style="padding:12px;background:var(--bull-bg);border-radius:9px;border:1px solid #22c55e20;">
+      <div class="grid-2col">
+        <div class="trend-bull">
           <div style="font-weight:700;color:var(--bull);margin-bottom:4px;">Бычий тренд ↑</div>
-          <div style="font-size:0.84rem;"><span class="t g">HH</span> Higher High — выше максимум</div>
-          <div style="font-size:0.84rem;margin-top:3px;"><span class="t g">HL</span> Higher Low — выше минимум</div>
+          <div class="text-sm"><span class="t g">HH</span> Higher High — выше максимум</div>
+          <div class="text-sm" style="margin-top:3px;"><span class="t g">HL</span> Higher Low — выше минимум</div>
         </div>
-        <div style="padding:12px;background:var(--bear-bg);border-radius:9px;border:1px solid #ef444420;">
+        <div class="trend-bear">
           <div style="font-weight:700;color:var(--bear);margin-bottom:4px;">Медвежий тренд ↓</div>
-          <div style="font-size:0.84rem;"><span class="t r">LL</span> Lower Low — ниже минимум</div>
-          <div style="font-size:0.84rem;margin-top:3px;"><span class="t r">LH</span> Lower High — ниже максимум</div>
+          <div class="text-sm"><span class="t r">LL</span> Lower Low — ниже минимум</div>
+          <div class="text-sm" style="margin-top:3px;"><span class="t r">LH</span> Lower High — ниже максимум</div>
         </div>
       </div>
       <div class="chart">
@@ -381,23 +433,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
     <div class="card">
       <h2>🌍 Торговые сессии — когда торговать BTC</h2>
       <p>BTC 24/7, но Smart Money активны только в конкретные окна. Время — <span class="t c">MSK</span>.</p>
-      <div style="display:flex;flex-direction:column;gap:10px;margin:14px 0;">
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;border-top:3px solid var(--warn);">
-          <div style="font-weight:700;color:#fff;">🌏 Азиатская — 02:00–10:00 MSK</div>
-          <div style="font-size:0.85rem;color:var(--text2);margin-top:6px;">Тихо, узкий диапазон. Smart Money «расставляют ловушки» — формируются EQH/EQL.</div>
-          <div style="color:var(--warn);font-size:0.85rem;font-weight:600;margin-top:6px;">✅ Не торгуй. Размечай EQH/EQL для Лондона/NY.</div>
-        </div>
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;border-top:3px solid var(--accent);">
-          <div style="font-weight:700;color:#fff;">🇬🇧 Лондон KZ — 10:00–12:00 MSK</div>
-          <div style="font-size:0.85rem;color:var(--text2);margin-top:6px;">Первый всплеск. Ломает азиатский рендж. Sweep + первые CHoCH/BOS дня.</div>
-          <div style="color:var(--accent);font-size:0.85rem;font-weight:600;margin-top:6px;">✅ Лучшее время для входа #1.</div>
-        </div>
-        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;border-top:3px solid var(--bull);">
-          <div style="font-weight:700;color:#fff;">🇺🇸 NY KZ — 16:00–19:00 MSK</div>
-          <div style="font-size:0.85rem;color:var(--text2);margin-top:6px;">Главные движения дня. Максимальный объём. Открытие NYSE 16:30.</div>
-          <div style="color:var(--bull);font-size:0.85rem;font-weight:600;margin-top:6px;">✅ Лучшее время для входа #2.</div>
-        </div>
-      </div>
+      <div class="vstack" id="sessionCards"></div>
       <div class="callout rule"><strong>⚡ Правило #3:</strong> Торгуй ТОЛЬКО в Killzones (10-12 и 16-19 MSK). Вне этих окон — анализ, разметка, отдых. Это сразу отсечёт 70% убыточных сделок.</div>
       <button class="btn" onclick="goTab(0,4)">Далее: Индикаторы →</button>
     </div>
@@ -409,27 +445,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
       <h2>🔧 Индикаторы TradingView</h2>
       <p>Цель — автоматизировать разметку. Все бесплатные.</p>
       <h3>Обязательные</h3>
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:15px;margin-bottom:9px;">
-        <div style="font-weight:700;color:#fff;font-size:0.93rem;">1. Smart Money Concepts [LuxAlgo]</div>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--accent);margin:3px 0;">Структура + ликвидность</div>
-        <p style="font-size:0.84rem;color:var(--text2);">Автоматически рисует BOS, CHoCH, OB, EQH/EQL, FVG. Заменяет ручную разметку на 90%.</p>
-        <div style="font-size:0.83rem;color:var(--bull);margin-top:4px;">Настройки: Show BOS ✓ CHoCH ✓ OB ✓ EQH/EQL ✓ Swing Length: 10</div>
-      </div>
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:15px;margin-bottom:9px;">
-        <div style="font-weight:700;color:#fff;font-size:0.93rem;">2. ICT Killzones</div>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--accent);margin:3px 0;">Торговые сессии</div>
-        <p style="font-size:0.84rem;color:var(--text2);">Подсвечивает London/NY KZ прямо на графике.</p>
-      </div>
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:15px;margin-bottom:9px;">
-        <div style="font-weight:700;color:#fff;font-size:0.93rem;">3. Volume Profile (Fixed Range)</div>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--accent);margin:3px 0;">Объём</div>
-        <p style="font-size:0.84rem;color:var(--text2);">Показывает POC — цены с максимальным объёмом. Зоны интереса Smart Money.</p>
-      </div>
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:15px;margin-bottom:9px;">
-        <div style="font-weight:700;color:#fff;font-size:0.93rem;">4. CVD (Cumulative Volume Delta)</div>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--cyan);margin:3px 0;">Подтверждение</div>
-        <p style="font-size:0.84rem;color:var(--text2);">Цена растёт, CVD падает → дивергенция → скорый разворот.</p>
-      </div>
+      <div id="indicatorList"></div>
       <div class="callout danger"><strong>⛔ Не добавляй:</strong> RSI, MACD, Bollinger — не нужны для SMC. Создают шум. 3-4 индикатора максимум.</div>
       <button class="btn" onclick="goTab(0,5)">Далее: Тест-глаз →</button>
     </div>
@@ -542,9 +558,9 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
         </div>
         <div class="vq-exp" id="l0vq4exp"></div>
       </div>
-      <div id="l0vizResult" style="display:none;text-align:center;padding:18px;background:var(--surface2);border-radius:12px;border:1px solid var(--border);margin-top:14px;">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:2.2rem;font-weight:800;" id="l0vizNum"></div>
-        <div style="color:var(--text2);margin-top:6px;" id="l0vizMsg"></div>
+      <div class="viz-result" id="l0vizResult">
+        <div class="viz-num" id="l0vizNum"></div>
+        <div class="viz-msg" id="l0vizMsg"></div>
       </div>
       <button class="btn" onclick="goTab(0,6)">Далее: Ошибки →</button>
     </div>
@@ -554,27 +570,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
   <div class="sec" id="l0s6">
     <div class="card">
       <h2>⛔ Типичные ошибки</h2>
-      <div class="mistake">
-        <div class="mistake-hdr"><span style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--bear);font-weight:700;">ОШИБКА #1</span><strong style="display:block;color:#fff;margin-top:3px;">Вход прямо на CHoCH</strong></div>
-        <div class="mistake-body">
-          <div class="mistake-col"><div class="mc-lbl" style="color:var(--bear);">❌ Новичок</div><p style="font-size:0.83rem;color:var(--text2);">Видит CHoCH → немедленно открывает сделку. Широкий стоп, нет OB, нет 5m подтверждения. Цена делает ещё один всплеск → стоп выбивает.</p></div>
-          <div class="mistake-col"><div class="mc-lbl" style="color:var(--bull);">✅ Правильно</div><p style="font-size:0.83rem;color:var(--text2);">CHoCH = сигнал. Ждёт откат к OB + CHoCH на 5m. Стоп за зоной OB. RR 1:3+.</p></div>
-        </div>
-      </div>
-      <div class="mistake">
-        <div class="mistake-hdr"><span style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--bear);font-weight:700;">ОШИБКА #2</span><strong style="display:block;color:#fff;margin-top:3px;">Лонг при медвежьем 15m</strong></div>
-        <div class="mistake-body">
-          <div class="mistake-col"><div class="mc-lbl" style="color:var(--bear);">❌ Новичок</div><p style="font-size:0.83rem;color:var(--text2);">15m медвежий, на 5m CHoCH вверх → открыл лонг. 15m структура перебила его → стоп.</p></div>
-          <div class="mistake-col"><div class="mc-lbl" style="color:var(--bull);">✅ Правильно</div><p style="font-size:0.83rem;color:var(--text2);">15m медвежий = только шорты. CHoCH вверх на 5m — это коррекция. Ждёт CHoCH вниз на 5m для шорта.</p></div>
-        </div>
-      </div>
-      <div class="mistake">
-        <div class="mistake-hdr"><span style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--bear);font-weight:700;">ОШИБКА #3</span><strong style="display:block;color:#fff;margin-top:3px;">Торговля вне Killzone</strong></div>
-        <div class="mistake-body">
-          <div class="mistake-col"><div class="mc-lbl" style="color:var(--bear);">❌ Новичок</div><p style="font-size:0.83rem;color:var(--text2);">14:00 MSK — между сессиями. Видит красивую структуру → входит. Вялый рынок, случайные движения → стоп.</p></div>
-          <div class="mistake-col"><div class="mc-lbl" style="color:var(--bull);">✅ Правильно</div><p style="font-size:0.83rem;color:var(--text2);">12:00–16:00 MSK — мёртвая зона. Только анализ. Ждёт 16:00 NY KZ для следующего входа.</p></div>
-        </div>
-      </div>
+      <div id="mistakeBlocks"></div>
       <button class="btn" onclick="goTab(0,7)">Далее: Психология →</button>
     </div>
   </div>
@@ -584,21 +580,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
     <div class="card">
       <h2>🧠 Психология и дисциплина</h2>
       <p>90% трейдеров знают правила. 10% им следуют. Разница — не в знаниях, а в голове.</p>
-      <div class="psych"><span class="psych-icon">😤</span><strong style="color:#fff;">FOMO — «упущу движение»</strong>
-        <p style="font-size:0.86rem;color:var(--text2);margin-top:6px;">BTC взлетел без тебя. Открываешь лонг «на ходу» — без структуры, без OB.</p>
-        <div style="background:var(--bear-bg);border-radius:7px;padding:9px 13px;font-size:0.84rem;margin:6px 0;"><strong style="color:var(--bear);">Результат:</strong> Входишь на хаю, стоп выбивает.</div>
-        <div style="background:var(--bull-bg);border-radius:7px;padding:9px 13px;font-size:0.84rem;"><strong style="color:var(--bull);">Противоядие:</strong> Каждый день новые сетапы. Пропустить = защита капитала. Войти без системы = гарантированный убыток дистанционно.</div>
-      </div>
-      <div class="psych"><span class="psych-icon">🤬</span><strong style="color:#fff;">Revenge Trading</strong>
-        <p style="font-size:0.86rem;color:var(--text2);margin-top:6px;">Выбило стоп. Злость. Сразу открываешь следующую — удвоив размер.</p>
-        <div style="background:var(--bear-bg);border-radius:7px;padding:9px 13px;font-size:0.84rem;margin:6px 0;"><strong style="color:var(--bear);">Результат:</strong> Один плохой день уничтожает неделю профита.</div>
-        <div style="background:var(--bull-bg);border-radius:7px;padding:9px 13px;font-size:0.84rem;"><strong style="color:var(--bull);">Правило:</strong> После 2 убытков подряд — стоп на день. Закрой TradingView.</div>
-      </div>
-      <div class="psych"><span class="psych-icon">🙈</span><strong style="color:#fff;">Двигать стоп</strong>
-        <p style="font-size:0.86rem;color:var(--text2);margin-top:6px;">Цена подходит к стопу. Рука тянется подвинуть чуть дальше. «Вдруг развернётся».</p>
-        <div style="background:var(--bear-bg);border-radius:7px;padding:9px 13px;font-size:0.84rem;margin:6px 0;"><strong style="color:var(--bear);">Результат:</strong> Маленький стоп → огромный убыток. #1 способ слить депозит.</div>
-        <div style="background:var(--bull-bg);border-radius:7px;padding:9px 13px;font-size:0.84rem;"><strong style="color:var(--bull);">Железно:</strong> Стоп поставил — не трогаешь. Стоп выбило = сценарий сломан. Принял убыток → следующий сетап.</div>
-      </div>
+      <div id="psychBlocks"></div>
       <div class="callout tip"><strong>💡 Ежедневно:</strong> До KZ — план (структура + уровни). Во время — только по плану. После — запись в журнал. Лимит: 2 убытка в день → стоп.</div>
       <button class="btn" onclick="goTab(0,8)">Перейти к экзамену →</button>
     </div>
@@ -606,13 +588,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
 
   <!-- 1.9 Экзамен -->
   <div class="sec" id="l0s8">
-    <div class="card" id="l0examIntro" style="text-align:center;padding:36px;">
-      <h2>📝 Экзамен по Уроку 1</h2>
-      <p style="font-size:1rem;">10 вопросов. Порог: <strong>8/10</strong></p>
-      <button class="btn" onclick="startExam(0)">Начать →</button>
-    </div>
-    <div id="l0examArea"></div>
-    <div id="l0examResult" style="display:none;"></div>
+    <div id="l0exam"></div>
   </div>
 </div>
 <!-- END L0 -->
@@ -685,8 +661,8 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
     <div class="card">
       <h2>🧱 Order Block — след Smart Money</h2>
       <p><span class="t p">OB</span> — последняя свеча <strong>противоположного цвета</strong> перед сильным импульсом. Здесь Smart Money ставили крупные ордера. Когда цена возвращается — они докупают снова.</p>
-      <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:11px;padding:16px;margin:12px 0;">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--purple);margin-bottom:6px;">АНАЛОГИЯ</div>
+      <div class="analogy-box">
+        <div class="analogy-label">АНАЛОГИЯ</div>
         <p style="font-size:0.87rem;color:var(--text2);">Крупный покупатель купил 10,000 BTC по $65,000. Цена взлетела. Он хочет докупить — ставит лимит снова на $65,000. Когда цена возвращается — он снова покупает. Зона $65,000 = Order Block.</p>
       </div>
       <div class="steps">
@@ -787,9 +763,9 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
         </div>
         <div class="vq-exp" id="l1vq3exp"></div>
       </div>
-      <div id="l1vizResult" style="display:none;text-align:center;padding:18px;background:var(--surface2);border-radius:12px;border:1px solid var(--border);margin-top:14px;">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:2.2rem;font-weight:800;" id="l1vizNum"></div>
-        <div style="color:var(--text2);margin-top:6px;" id="l1vizMsg"></div>
+      <div class="viz-result" id="l1vizResult">
+        <div class="viz-num" id="l1vizNum"></div>
+        <div class="viz-msg" id="l1vizMsg"></div>
       </div>
       <button class="btn" onclick="goTab(1,6)">Далее: Разборы →</button>
     </div>
@@ -798,55 +774,13 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
   <div class="sec" id="l1s6">
     <div class="card">
       <h2>📊 Разборы реальных BTC-сделок</h2>
-      <div class="trade-card">
-        <div class="trade-hdr" style="background:var(--bull-bg);">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--bull);font-weight:700;background:#22c55e20;padding:4px 10px;border-radius:20px;">ЛОНГ ✅</span>
-          <strong style="color:#fff;">London KZ — Свип EQL + CHoCH + OB</strong>
-        </div>
-        <div class="trade-body">
-          <p style="font-size:0.85rem;color:var(--text2);">10:22 MSK. Бычья структура 15m. EQL на $64,000. Свип до $63,850 (wick), закрытие $64,050. CHoCH вверх 5m. OB $64,100–$64,300.</p>
-          <div class="trade-stats">
-            <div class="trade-stat"><div class="ts-l">ВХОД</div><div class="ts-v">$64,150</div></div>
-            <div class="trade-stat" style="background:var(--bear-bg);border-color:#ef444420;"><div class="ts-l">СТОП</div><div class="ts-v" style="color:var(--bear);">$63,780</div></div>
-            <div class="trade-stat" style="background:var(--bull-bg);border-color:#22c55e20;"><div class="ts-l">ТЕЙК / RR</div><div class="ts-v" style="color:var(--bull);">$64,900 / 1:2</div></div>
-          </div>
-        </div>
-      </div>
-      <div class="trade-card">
-        <div class="trade-hdr" style="background:var(--bear-bg);">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--bear);font-weight:700;background:#ef444420;padding:4px 10px;border-radius:20px;">ШОРТ ✅</span>
-          <strong style="color:#fff;">NY KZ — Свип EQH + CHoCH медвежий</strong>
-        </div>
-        <div class="trade-body">
-          <p style="font-size:0.85rem;color:var(--text2);">16:35 MSK. Медвежья структура 15m. EQH на $66,400. Свип до $66,580, закрытие ниже EQH. CHoCH вниз 5m. OB $66,200–$66,400.</p>
-          <div class="trade-stats">
-            <div class="trade-stat"><div class="ts-l">ВХОД</div><div class="ts-v">$66,350</div></div>
-            <div class="trade-stat" style="background:var(--bear-bg);border-color:#ef444420;"><div class="ts-l">СТОП</div><div class="ts-v" style="color:var(--bear);">$66,620</div></div>
-            <div class="trade-stat" style="background:var(--bull-bg);border-color:#22c55e20;"><div class="ts-l">ТЕЙК / RR</div><div class="ts-v" style="color:var(--bull);">$65,600 / 1:2.8</div></div>
-          </div>
-        </div>
-      </div>
-      <div class="trade-card">
-        <div class="trade-hdr" style="background:var(--warn-bg);">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--warn);font-weight:700;background:#f59e0b20;padding:4px 10px;border-radius:20px;">ПРОПУСК ⏸</span>
-          <strong style="color:#fff;">13:45 MSK — нет сетапа, остаёмся в стороне</strong>
-        </div>
-        <div class="trade-body">
-          <p style="font-size:0.84rem;color:var(--text2);">Мёртвая зона (12-16 MSK). Нет свипа. Структура 15m медвежья, CHoCH вверх 5m = коррекция. Правильный ответ: ждём 16:00 NY KZ.</p>
-        </div>
-      </div>
+      <div id="tradeExamples"></div>
       <button class="btn" onclick="goTab(1,7)">Экзамен →</button>
     </div>
   </div>
 
   <div class="sec" id="l1s7">
-    <div class="card" id="l1examIntro" style="text-align:center;padding:36px;">
-      <h2>📝 Экзамен по Уроку 2</h2>
-      <p>10 вопросов. Порог: <strong>8/10</strong></p>
-      <button class="btn" onclick="startExam(1)">Начать →</button>
-    </div>
-    <div id="l1examArea"></div>
-    <div id="l1examResult" style="display:none;"></div>
+    <div id="l1exam"></div>
   </div>
 </div>
 <!-- END L1 -->
@@ -938,7 +872,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
     <div class="card">
       <h2>💰 Размер позиции — формула</h2>
       <p>Самая важная формула в трейдинге. <strong>Без неё — рулетка.</strong></p>
-      <div style="background:var(--bg2);border:2px solid var(--accent);border-radius:14px;padding:20px;text-align:center;margin:16px 0;">
+      <div class="formula-box">
         <div style="font-size:0.8rem;color:var(--text3);margin-bottom:6px;font-family:'IBM Plex Mono',monospace;">ФОРМУЛА РАЗМЕРА ПОЗИЦИИ</div>
         <div style="font-family:'IBM Plex Mono',monospace;font-size:1.2rem;color:#fff;font-weight:700;">Размер = (Депозит × Риск%) ÷ (Цена входа − Цена стопа)</div>
         <div style="font-size:0.82rem;color:var(--text2);margin-top:8px;">Риск% — обычно 1% от депозита</div>
@@ -993,13 +927,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
   </div>
 
   <div class="sec" id="l2s4">
-    <div class="card" id="l2examIntro" style="text-align:center;padding:36px;">
-      <h2>📝 Экзамен по Уроку 3</h2>
-      <p>10 вопросов. Порог: <strong>8/10</strong></p>
-      <button class="btn" onclick="startExam(2)">Начать →</button>
-    </div>
-    <div id="l2examArea"></div>
-    <div id="l2examResult" style="display:none;"></div>
+    <div id="l2exam"></div>
   </div>
 </div>
 <!-- END L2 -->
@@ -1033,10 +961,10 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
         <div class="stp"><div class="stp-n">✅</div><div class="stp-c"><strong>Цена прошла расстояние стопа × 1</strong><div class="sub">Если стоп 100 пунктов, цена прошла 100+ пунктов в твою сторону → BE.</div></div></div>
       </div>
       <div class="mistake">
-        <div class="mistake-hdr"><span style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--bear);font-weight:700;">ЧАСТАЯ ОШИБКА</span><strong style="display:block;color:#fff;margin-top:3px;">Переносить в BE слишком рано</strong></div>
+        <div class="mistake-hdr"><span class="mistake-label">ЧАСТАЯ ОШИБКА</span><strong class="mistake-title">Переносить в BE слишком рано</strong></div>
         <div class="mistake-body">
-          <div class="mistake-col"><div class="mc-lbl" style="color:var(--bear);">❌ Как делают</div><p style="font-size:0.83rem;color:var(--text2);">Цена прошла 20 пунктов из 300 нужных → сразу в BE. Рынок делает нормальный откат → выбивает по BE → цена идёт к цели без тебя.</p></div>
-          <div class="mistake-col"><div class="mc-lbl" style="color:var(--bull);">✅ Правильно</div><p style="font-size:0.83rem;color:var(--text2);">Ждёшь минимум TP1 или прохождения 1× стопа. Только тогда — BE. Рынку нужно пространство.</p></div>
+          <div class="mistake-col"><div class="mc-lbl" style="color:var(--bear);">❌ Как делают</div><p class="mistake-text">Цена прошла 20 пунктов из 300 нужных → сразу в BE. Рынок делает нормальный откат → выбивает по BE → цена идёт к цели без тебя.</p></div>
+          <div class="mistake-col"><div class="mc-lbl" style="color:var(--bull);">✅ Правильно</div><p class="mistake-text">Ждёшь минимум TP1 или прохождения 1× стопа. Только тогда — BE. Рынку нужно пространство.</p></div>
         </div>
       </div>
       <div class="callout rule"><strong>⚡ Правило:</strong> Переход в BE = только после реального движения. Не на эмоциях «а вдруг развернётся».</div>
@@ -1124,13 +1052,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
   </div>
 
   <div class="sec" id="l3s4">
-    <div class="card" id="l3examIntro" style="text-align:center;padding:36px;">
-      <h2>📝 Экзамен по Уроку 4</h2>
-      <p>10 вопросов. Порог: <strong>8/10</strong></p>
-      <button class="btn" onclick="startExam(3)">Начать →</button>
-    </div>
-    <div id="l3examArea"></div>
-    <div id="l3examResult" style="display:none;"></div>
+    <div id="l3exam"></div>
   </div>
 </div>
 <!-- END L3 -->
@@ -1201,10 +1123,10 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
     <div class="card">
       <h2>☕ Между Killzones (12:00–16:00 MSK)</h2>
       <p>Мёртвая зона. Волатильность упала. Smart Money не активны. Это время <strong>не для торговли</strong>.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;">
-        <div style="background:var(--bull-bg);border-radius:10px;padding:14px;border:1px solid #22c55e20;">
-          <div style="font-weight:700;color:var(--bull);margin-bottom:8px;">✅ Что делаешь</div>
-          <ul style="font-size:0.84rem;padding-left:16px;color:var(--text2);line-height:1.9;">
+      <div class="grid-2col">
+        <div class="do-box">
+          <div class="do-title">✅ Что делаешь</div>
+          <ul class="act-list">
             <li>Записываешь итоги London KZ в журнал</li>
             <li>Анализируешь результат: сработал план?</li>
             <li>Размечаешь новые уровни для NY KZ</li>
@@ -1212,9 +1134,9 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
             <li>Отдыхаешь — буквально выходишь погулять</li>
           </ul>
         </div>
-        <div style="background:var(--bear-bg);border-radius:10px;padding:14px;border:1px solid #ef444420;">
-          <div style="font-weight:700;color:var(--bear);margin-bottom:8px;">❌ Чего не делаешь</div>
-          <ul style="font-size:0.84rem;padding-left:16px;color:var(--text2);line-height:1.9;">
+        <div class="dont-box">
+          <div class="dont-title">❌ Чего не делаешь</div>
+          <ul class="act-list">
             <li>Не открываешь новые сделки</li>
             <li>Не усредняешь убыточные позиции</li>
             <li>Не переставляешь стопы по эмоциям</li>
@@ -1270,13 +1192,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
   </div>
 
   <div class="sec" id="l4s5">
-    <div class="card" id="l4examIntro" style="text-align:center;padding:36px;">
-      <h2>📝 Экзамен по Уроку 5</h2>
-      <p>10 вопросов. Порог: <strong>8/10</strong></p>
-      <button class="btn" onclick="startExam(4)">Начать →</button>
-    </div>
-    <div id="l4examArea"></div>
-    <div id="l4examResult" style="display:none;"></div>
+    <div id="l4exam"></div>
   </div>
 </div>
 <!-- END L4 -->
@@ -1305,12 +1221,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
   <div class="sec on" id="l5s0">
     <div class="card">
       <h2>✅ Сделка 1 — Идеальный лонг</h2>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:0.82rem;margin-bottom:14px;">
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">ТРЕНД</div><div style="font-weight:700;">Бычий 15m</div></div>
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">СЕССИЯ</div><div style="font-weight:700;">London KZ</div></div>
-        <div style="background:var(--bull-bg);padding:9px;border-radius:8px;border:1px solid #22c55e20;"><div style="color:var(--text3);font-size:0.72rem;">РЕЗУЛЬТАТ</div><div style="color:var(--bull);font-weight:700;">+$42 (+2.1%)</div></div>
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">RR</div><div style="font-weight:700;">1:2.1</div></div>
-      </div>
+      <div id="l5t0summary"></div>
       <div class="steps">
         <div class="stp"><div class="stp-n" style="background:var(--bg3);color:var(--text2);">→</div><div class="stp-c"><strong>Контекст:</strong> Бычья структура 15m (HH/HL). EQL на $64,000 — минимум азиатской сессии.</div></div>
         <div class="stp"><div class="stp-n" style="background:var(--bg3);color:var(--text2);">→</div><div class="stp-c"><strong>10:17 MSK — Свип EQL:</strong> Цена пробила $64,000 до $63,850, закрылась $64,080. OI упал на 3.2% — подтверждение.</div></div>
@@ -1334,12 +1245,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
   <div class="sec" id="l5s1">
     <div class="card">
       <h2>✅ Сделка 2 — Шорт от OB медвежьего</h2>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:0.82rem;margin-bottom:14px;">
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">ТРЕНД</div><div style="font-weight:700;">Медвежий 15m</div></div>
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">СЕССИЯ</div><div style="font-weight:700;">NY KZ</div></div>
-        <div style="background:var(--bull-bg);padding:9px;border-radius:8px;border:1px solid #22c55e20;"><div style="color:var(--text3);font-size:0.72rem;">РЕЗУЛЬТАТ</div><div style="color:var(--bull);font-weight:700;">+$28 (+1.4%)</div></div>
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">RR</div><div style="font-weight:700;">1:2.8</div></div>
-      </div>
+      <div id="l5t1summary"></div>
       <div class="steps">
         <div class="stp"><div class="stp-n" style="background:var(--bg3);color:var(--text2);">→</div><div class="stp-c"><strong>Контекст:</strong> Медвежья структура 15m. EQH на $66,400 — максимум лондонской сессии.</div></div>
         <div class="stp"><div class="stp-n" style="background:var(--bg3);color:var(--text2);">→</div><div class="stp-c"><strong>16:35 — Свип EQH:</strong> Цена пробила $66,400 до $66,580, закрылась $66,320. Классический wick sweep.</div></div>
@@ -1356,29 +1262,11 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
   <div class="sec" id="l5s2">
     <div class="card">
       <h2>❌ Сделка 3 — Убыток. Разбор ошибок</h2>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:0.82rem;margin-bottom:14px;">
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">ТРЕНД</div><div style="font-weight:700;">Бычий 15m</div></div>
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">СЕССИЯ</div><div style="font-weight:700;">⚠️ Мёртвая зона</div></div>
-        <div style="background:var(--bear-bg);padding:9px;border-radius:8px;border:1px solid #ef444420;"><div style="color:var(--text3);font-size:0.72rem;">РЕЗУЛЬТАТ</div><div style="color:var(--bear);font-weight:700;">−$10 (−1%)</div></div>
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">RR</div><div style="font-weight:700;">1:1.5</div></div>
-      </div>
+      <div id="l5t2summary"></div>
       <h3>Что произошло</h3>
       <p>13:45 MSK. После London KZ (который не дал сетапа) трейдер продолжал смотреть график. На 5m красивый CHoCH вверх. Вошёл в лонг без свипа ликвидности, вне Killzone.</p>
       <h3>Разбор ошибок</h3>
-      <div style="display:flex;flex-direction:column;gap:8px;margin:12px 0;">
-        <div style="background:var(--bear-bg);border-radius:9px;padding:12px;border:1px solid #ef444420;">
-          <strong style="color:var(--bear);">❌ Ошибка 1:</strong> Вошёл вне Killzone (13:45 — мёртвая зона)
-        </div>
-        <div style="background:var(--bear-bg);border-radius:9px;padding:12px;border:1px solid #ef444420;">
-          <strong style="color:var(--bear);">❌ Ошибка 2:</strong> Не было свипа ликвидности. CHoCH без свипа = слабый сигнал.
-        </div>
-        <div style="background:var(--bear-bg);border-radius:9px;padding:12px;border:1px solid #ef444420;">
-          <strong style="color:var(--bear);">❌ Ошибка 3:</strong> FOMO — «красивый паттерн». Торговля по красоте, а не по системе.
-        </div>
-        <div style="background:var(--bear-bg);border-radius:9px;padding:12px;border:1px solid #ef444420;">
-          <strong style="color:var(--bear);">❌ Ошибка 4:</strong> RR 1:1.5 — ниже минимальных требований (нужно ≥1:2).
-        </div>
-      </div>
+      <div class="vstack-sm" id="trade3errors"></div>
       <div class="callout ok"><strong>Хорошая новость:</strong> Убыток 1% — правила риска соблюдены. Стоп стоял, не двигал. Принял убыток, закрыл. Это правильное поведение при неправильном входе.</div>
       <div class="callout tip"><strong>💡 Главный урок:</strong> Убыток по системе (правильный вход, выбило стоп) — нормально. Убыток вне системы (как здесь) — это обучение. Запиши и не повторяй.</div>
       <button class="btn" onclick="goTab(5,3)">Следующая сделка →</button>
@@ -1389,12 +1277,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
   <div class="sec" id="l5s3">
     <div class="card">
       <h2>✅ Сделка 4 — Comeback после убытка</h2>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:0.82rem;margin-bottom:14px;">
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">ТРЕНД</div><div style="font-weight:700;">Бычий 15m</div></div>
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">СЕССИЯ</div><div style="font-weight:700;">NY KZ</div></div>
-        <div style="background:var(--bull-bg);padding:9px;border-radius:8px;border:1px solid #22c55e20;"><div style="color:var(--text3);font-size:0.72rem;">РЕЗУЛЬТАТ</div><div style="color:var(--bull);font-weight:700;">+$32 (+1.6%)</div></div>
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">RR</div><div style="font-weight:700;">1:3.2</div></div>
-      </div>
+      <div id="l5t3summary"></div>
       <p>После убытка (сделка 3) трейдер закрыл графики до 15:45 MSK. Подготовился к NY KZ. NY дал чистый сетап — свип EQL + CHoCH вверх + OB. Все правила соблюдены.</p>
       <div class="callout ok"><strong>Ключевой урок:</strong> После убытка — не revenge, а пауза. Правильная следующая сделка перекрыла убыток с запасом: −$10 + $32 = +$22 за день.</div>
       <div class="callout rule"><strong>⚡ Правило comeback:</strong> Лучший ответ на убыток — следующая сделка строго по системе. Не удвоение, не ускорение. Система + дисциплина = стабильный результат.</div>
@@ -1406,25 +1289,10 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
   <div class="sec" id="l5s4">
     <div class="card">
       <h2>⚠️ Сделка 5 — Безубыток (уроки)</h2>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:0.82rem;margin-bottom:14px;">
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">ТРЕНД</div><div style="font-weight:700;">Медвежий 15m</div></div>
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">СЕССИЯ</div><div style="font-weight:700;">London KZ</div></div>
-        <div style="background:var(--warn-bg);padding:9px;border-radius:8px;border:1px solid #f59e0b20;"><div style="color:var(--text3);font-size:0.72rem;">РЕЗУЛЬТАТ</div><div style="color:var(--warn);font-weight:700;">$0 (BE)</div></div>
-        <div style="background:var(--bg2);padding:9px;border-radius:8px;border:1px solid var(--border);"><div style="color:var(--text3);font-size:0.72rem;">RR</div><div style="font-weight:700;">0</div></div>
-      </div>
+      <div id="l5t4summary"></div>
       <p>Медвежья структура 15m. Свип EQH. CHoCH вниз на 5m. Вошёл в шорт от OB. Цена дошла до TP1 (50% закрыто, +$15), стоп перенесён в BE. Затем цена вернулась и выбила по BE.</p>
       <h3>Разбор</h3>
-      <div style="display:flex;flex-direction:column;gap:8px;margin:12px 0;">
-        <div style="background:var(--bull-bg);border-radius:9px;padding:12px;border:1px solid #22c55e20;">
-          <strong style="color:var(--bull);">✅ Правильно:</strong> TP1 взят, 50% зафиксированы. Стоп перенесён в BE — риск обнулён.
-        </div>
-        <div style="background:var(--warn-bg);border-radius:9px;padding:12px;border:1px solid #f59e0b20;">
-          <strong style="color:var(--warn);">⚠️ Вопрос:</strong> Можно ли было избежать выхода по BE? Да — если бы поставил трейлинг под последний LH на 5m после TP1.
-        </div>
-        <div style="background:var(--warn-bg);border-radius:9px;padding:12px;border:1px solid #f59e0b20;">
-          <strong style="color:var(--warn);">⚠️ Итог:</strong> 50% позиции дали +$15. 50% вышли по BE. Суммарно +$7.50. Небольшой плюс.
-        </div>
-      </div>
+      <div class="vstack-sm" id="trade5feedback"></div>
       <div class="callout tip"><strong>💡 Урок:</strong> Безубыток — не провал. Это бесплатная сделка. Ты взял TP1, не потерял ничего. Но трейлинг по структуре мог дать TP2. Практикуй его активнее.</div>
       <button class="btn" onclick="goTab(5,5)">Финальный экзамен →</button>
     </div>
@@ -1432,14 +1300,7 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
 
   <!-- FINAL EXAM -->
   <div class="sec" id="l5s5">
-    <div class="card" id="l5examIntro" style="text-align:center;padding:36px;">
-      <h2>🏆 Финальный экзамен</h2>
-      <p style="font-size:1.05rem;">15 вопросов по всему курсу. Порог: <strong>12/15</strong></p>
-      <p style="color:var(--text2);margin-top:6px;">Прошёл — ты освоил базу SMC. Не прошёл — вернись к нужному уроку.</p>
-      <button class="btn" onclick="startExam(5)">Начать финальный →</button>
-    </div>
-    <div id="l5examArea"></div>
-    <div id="l5examResult" style="display:none;"></div>
+    <div id="l5exam"></div>
   </div>
 </div>
 <!-- END L5 -->
@@ -1717,6 +1578,202 @@ function showExamResult(lessonIdx) {
       </div>
     </div>`;
 }
+
+// ══════════════════════════════════════════
+// SHARED UI GENERATORS
+// ══════════════════════════════════════════
+
+function renderExamIntro(containerId, lessonIdx, title, totalQ, threshold, subtitle) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = `
+    <div class="card exam-intro" id="l${lessonIdx}examIntro">
+      <h2>${title}</h2>
+      <p>${totalQ} вопросов. Порог: <strong>${threshold}/${totalQ}</strong></p>
+      ${subtitle ? `<p style="color:var(--text2);margin-top:6px;">${subtitle}</p>` : ''}
+      <button class="btn" onclick="startExam(${lessonIdx})">Начать →</button>
+    </div>
+    <div id="l${lessonIdx}examArea"></div>
+    <div id="l${lessonIdx}examResult" style="display:none;"></div>`;
+}
+
+function renderTradeSummary(containerId, trend, session, result, resultType, rr) {
+  const bgMap = { bull: 'background:var(--bull-bg);border-color:#22c55e20;', bear: 'background:var(--bear-bg);border-color:#ef444420;', warn: 'background:var(--warn-bg);border-color:#f59e0b20;' };
+  const colorMap = { bull: 'var(--bull)', bear: 'var(--bear)', warn: 'var(--warn)' };
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = `
+    <div class="tsummary">
+      <div class="tsummary-item"><div class="tsummary-label">ТРЕНД</div><div class="tsummary-val">${trend}</div></div>
+      <div class="tsummary-item"><div class="tsummary-label">СЕССИЯ</div><div class="tsummary-val">${session}</div></div>
+      <div class="tsummary-item" style="${bgMap[resultType]}"><div class="tsummary-label">РЕЗУЛЬТАТ</div><div class="tsummary-val" style="color:${colorMap[resultType]};">${result}</div></div>
+      <div class="tsummary-item"><div class="tsummary-label">RR</div><div class="tsummary-val">${rr}</div></div>
+    </div>`;
+}
+
+function renderTradeCard(type, badge, title, desc, stats) {
+  const bgMap = { bull: 'var(--bull-bg)', bear: 'var(--bear-bg)', warn: 'var(--warn-bg)' };
+  let statsHtml = '';
+  if (stats) {
+    statsHtml = `<div class="trade-stats">
+      <div class="trade-stat"><div class="ts-l">ВХОД</div><div class="ts-v">${stats.entry}</div></div>
+      <div class="trade-stat" style="background:var(--bear-bg);border-color:#ef444420;"><div class="ts-l">СТОП</div><div class="ts-v" style="color:var(--bear);">${stats.stop}</div></div>
+      <div class="trade-stat" style="background:var(--bull-bg);border-color:#22c55e20;"><div class="ts-l">ТЕЙК / RR</div><div class="ts-v" style="color:var(--bull);">${stats.tp}</div></div>
+    </div>`;
+  }
+  return `<div class="trade-card">
+    <div class="trade-hdr" style="background:${bgMap[type]};">
+      <span class="trade-badge ${type}">${badge}</span>
+      <strong style="color:#fff;">${title}</strong>
+    </div>
+    <div class="trade-body">
+      <p class="text-sm">${desc}</p>
+      ${statsHtml}
+    </div>
+  </div>`;
+}
+
+function renderMistake(label, title, wrongLabel, wrongText, rightLabel, rightText) {
+  return `<div class="mistake">
+    <div class="mistake-hdr"><span class="mistake-label">${label}</span><strong class="mistake-title">${title}</strong></div>
+    <div class="mistake-body">
+      <div class="mistake-col"><div class="mc-lbl" style="color:var(--bear);">${wrongLabel}</div><p class="mistake-text">${wrongText}</p></div>
+      <div class="mistake-col"><div class="mc-lbl" style="color:var(--bull);">${rightLabel}</div><p class="mistake-text">${rightText}</p></div>
+    </div>
+  </div>`;
+}
+
+function renderPsychBlock(icon, title, desc, badLabel, badText, goodLabel, goodText) {
+  return `<div class="psych"><span class="psych-icon">${icon}</span><strong style="color:#fff;">${title}</strong>
+    <p class="text-sm-desc">${desc}</p>
+    <div class="psych-res psych-bad"><strong style="color:var(--bear);">${badLabel}</strong> ${badText}</div>
+    <div class="psych-res psych-good"><strong style="color:var(--bull);">${goodLabel}</strong> ${goodText}</div>
+  </div>`;
+}
+
+function renderFeedbackItem(type, html) {
+  const cls = type === 'err' ? 'fb-err' : type === 'ok' ? 'fb-ok' : 'fb-warn';
+  const color = type === 'err' ? 'var(--bear)' : type === 'ok' ? 'var(--bull)' : 'var(--warn)';
+  return `<div class="fb-item ${cls}"><strong style="color:${color};">${html}</strong></div>`;
+}
+
+function renderIndicatorCard(title, type, typeColor, desc, extra) {
+  return `<div class="ind-card">
+    <div class="ind-title">${title}</div>
+    <div class="ind-type" style="color:var(--${typeColor});">${type}</div>
+    <p class="text-sm">${desc}</p>
+    ${extra ? `<div style="font-size:0.83rem;color:var(--bull);margin-top:4px;">${extra}</div>` : ''}
+  </div>`;
+}
+
+function renderSessionCard(cls, title, desc, note, noteColor) {
+  return `<div class="session-card ${cls}">
+    <div class="session-title">${title}</div>
+    <div class="text-sm-note">${desc}</div>
+    <div class="session-note" style="color:var(--${noteColor});">${note}</div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+// INIT: GENERATE REPEATED CONTENT
+// ══════════════════════════════════════════
+
+// Exam intro sections
+renderExamIntro('l0exam', 0, '📝 Экзамен по Уроку 1', 10, 8);
+renderExamIntro('l1exam', 1, '📝 Экзамен по Уроку 2', 10, 8);
+renderExamIntro('l2exam', 2, '📝 Экзамен по Уроку 3', 10, 8);
+renderExamIntro('l3exam', 3, '📝 Экзамен по Уроку 4', 10, 8);
+renderExamIntro('l4exam', 4, '📝 Экзамен по Уроку 5', 10, 8);
+renderExamIntro('l5exam', 5, '🏆 Финальный экзамен', 15, 12, 'Прошёл — ты освоил базу SMC. Не прошёл — вернись к нужному уроку.');
+
+// Trade summaries (Lesson 6)
+renderTradeSummary('l5t0summary', 'Бычий 15m', 'London KZ', '+$42 (+2.1%)', 'bull', '1:2.1');
+renderTradeSummary('l5t1summary', 'Медвежий 15m', 'NY KZ', '+$28 (+1.4%)', 'bull', '1:2.8');
+renderTradeSummary('l5t2summary', 'Бычий 15m', '⚠️ Мёртвая зона', '−$10 (−1%)', 'bear', '1:1.5');
+renderTradeSummary('l5t3summary', 'Бычий 15m', 'NY KZ', '+$32 (+1.6%)', 'bull', '1:3.2');
+renderTradeSummary('l5t4summary', 'Медвежий 15m', 'London KZ', '$0 (BE)', 'warn', '0');
+
+// Trade examples (Lesson 2)
+document.getElementById('tradeExamples').innerHTML = [
+  renderTradeCard('bull', 'ЛОНГ ✅', 'London KZ — Свип EQL + CHoCH + OB',
+    '10:22 MSK. Бычья структура 15m. EQL на $64,000. Свип до $63,850 (wick), закрытие $64,050. CHoCH вверх 5m. OB $64,100–$64,300.',
+    { entry: '$64,150', stop: '$63,780', tp: '$64,900 / 1:2' }),
+  renderTradeCard('bear', 'ШОРТ ✅', 'NY KZ — Свип EQH + CHoCH медвежий',
+    '16:35 MSK. Медвежья структура 15m. EQH на $66,400. Свип до $66,580, закрытие ниже EQH. CHoCH вниз 5m. OB $66,200–$66,400.',
+    { entry: '$66,350', stop: '$66,620', tp: '$65,600 / 1:2.8' }),
+  renderTradeCard('warn', 'ПРОПУСК ⏸', '13:45 MSK — нет сетапа, остаёмся в стороне',
+    'Мёртвая зона (12-16 MSK). Нет свипа. Структура 15m медвежья, CHoCH вверх 5m = коррекция. Правильный ответ: ждём 16:00 NY KZ.')
+].join('');
+
+// Mistake blocks (Lesson 1)
+document.getElementById('mistakeBlocks').innerHTML = [
+  renderMistake('ОШИБКА #1', 'Вход прямо на CHoCH',
+    '❌ Новичок', 'Видит CHoCH → немедленно открывает сделку. Широкий стоп, нет OB, нет 5m подтверждения. Цена делает ещё один всплеск → стоп выбивает.',
+    '✅ Правильно', 'CHoCH = сигнал. Ждёт откат к OB + CHoCH на 5m. Стоп за зоной OB. RR 1:3+.'),
+  renderMistake('ОШИБКА #2', 'Лонг при медвежьем 15m',
+    '❌ Новичок', '15m медвежий, на 5m CHoCH вверх → открыл лонг. 15m структура перебила его → стоп.',
+    '✅ Правильно', '15m медвежий = только шорты. CHoCH вверх на 5m — это коррекция. Ждёт CHoCH вниз на 5m для шорта.'),
+  renderMistake('ОШИБКА #3', 'Торговля вне Killzone',
+    '❌ Новичок', '14:00 MSK — между сессиями. Видит красивую структуру → входит. Вялый рынок, случайные движения → стоп.',
+    '✅ Правильно', '12:00–16:00 MSK — мёртвая зона. Только анализ. Ждёт 16:00 NY KZ для следующего входа.')
+].join('');
+
+// Psychology blocks (Lesson 1)
+document.getElementById('psychBlocks').innerHTML = [
+  renderPsychBlock('😤', 'FOMO — «упущу движение»',
+    'BTC взлетел без тебя. Открываешь лонг «на ходу» — без структуры, без OB.',
+    'Результат:', ' Входишь на хаю, стоп выбивает.',
+    'Противоядие:', ' Каждый день новые сетапы. Пропустить = защита капитала. Войти без системы = гарантированный убыток дистанционно.'),
+  renderPsychBlock('🤬', 'Revenge Trading',
+    'Выбило стоп. Злость. Сразу открываешь следующую — удвоив размер.',
+    'Результат:', ' Один плохой день уничтожает неделю профита.',
+    'Правило:', ' После 2 убытков подряд — стоп на день. Закрой TradingView.'),
+  renderPsychBlock('🙈', 'Двигать стоп',
+    'Цена подходит к стопу. Рука тянется подвинуть чуть дальше. «Вдруг развернётся».',
+    'Результат:', ' Маленький стоп → огромный убыток. #1 способ слить депозит.',
+    'Железно:', ' Стоп поставил — не трогаешь. Стоп выбило = сценарий сломан. Принял убыток → следующий сетап.')
+].join('');
+
+// Session cards (Lesson 1)
+document.getElementById('sessionCards').innerHTML = [
+  renderSessionCard('asia', '🌏 Азиатская — 02:00–10:00 MSK',
+    'Тихо, узкий диапазон. Smart Money «расставляют ловушки» — формируются EQH/EQL.',
+    '✅ Не торгуй. Размечай EQH/EQL для Лондона/NY.', 'warn'),
+  renderSessionCard('london', '🇬🇧 Лондон KZ — 10:00–12:00 MSK',
+    'Первый всплеск. Ломает азиатский рендж. Sweep + первые CHoCH/BOS дня.',
+    '✅ Лучшее время для входа #1.', 'accent'),
+  renderSessionCard('ny', '🇺🇸 NY KZ — 16:00–19:00 MSK',
+    'Главные движения дня. Максимальный объём. Открытие NYSE 16:30.',
+    '✅ Лучшее время для входа #2.', 'bull')
+].join('');
+
+// Indicator cards (Lesson 1)
+document.getElementById('indicatorList').innerHTML = [
+  renderIndicatorCard('1. Smart Money Concepts [LuxAlgo]', 'Структура + ликвидность', 'accent',
+    'Автоматически рисует BOS, CHoCH, OB, EQH/EQL, FVG. Заменяет ручную разметку на 90%.',
+    'Настройки: Show BOS ✓ CHoCH ✓ OB ✓ EQH/EQL ✓ Swing Length: 10'),
+  renderIndicatorCard('2. ICT Killzones', 'Торговые сессии', 'accent',
+    'Подсвечивает London/NY KZ прямо на графике.'),
+  renderIndicatorCard('3. Volume Profile (Fixed Range)', 'Объём', 'accent',
+    'Показывает POC — цены с максимальным объёмом. Зоны интереса Smart Money.'),
+  renderIndicatorCard('4. CVD (Cumulative Volume Delta)', 'Подтверждение', 'cyan',
+    'Цена растёт, CVD падает → дивергенция → скорый разворот.')
+].join('');
+
+// Trade 3 errors (Lesson 6)
+document.getElementById('trade3errors').innerHTML = [
+  renderFeedbackItem('err', '❌ Ошибка 1:</strong> Вошёл вне Killzone (13:45 — мёртвая зона)'),
+  renderFeedbackItem('err', '❌ Ошибка 2:</strong> Не было свипа ликвидности. CHoCH без свипа = слабый сигнал.'),
+  renderFeedbackItem('err', '❌ Ошибка 3:</strong> FOMO — «красивый паттерн». Торговля по красоте, а не по системе.'),
+  renderFeedbackItem('err', '❌ Ошибка 4:</strong> RR 1:1.5 — ниже минимальных требований (нужно ≥1:2).')
+].join('');
+
+// Trade 5 feedback (Lesson 6)
+document.getElementById('trade5feedback').innerHTML = [
+  renderFeedbackItem('ok', '✅ Правильно:</strong> TP1 взят, 50% зафиксированы. Стоп перенесён в BE — риск обнулён.'),
+  renderFeedbackItem('warn', '⚠️ Вопрос:</strong> Можно ли было избежать выхода по BE? Да — если бы поставил трейлинг под последний LH на 5m после TP1.'),
+  renderFeedbackItem('warn', '⚠️ Итог:</strong> 50% позиции дали +$15. 50% вышли по BE. Суммарно +$7.50. Небольшой плюс.')
+].join('');
 
 // Init
 showLesson(0);
