@@ -1448,6 +1448,34 @@ body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;lin
 
 <script>
 // ══════════════════════════════════════════
+// GLOBAL ERROR HANDLER
+// ══════════════════════════════════════════
+window.addEventListener('error', function(event) {
+  console.error('[App Error]', event.message, 'at', event.filename + ':' + event.lineno);
+});
+
+// ══════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════
+function getEl(id) {
+  var el = document.getElementById(id);
+  if (!el) {
+    console.error('[DOM] Element not found: #' + id);
+  }
+  return el;
+}
+
+function setTextIfExists(id, text) {
+  var el = getEl(id);
+  if (el) el.textContent = text;
+}
+
+function setStyleIfExists(id, prop, value) {
+  var el = getEl(id);
+  if (el) el.style[prop] = value;
+}
+
+// ══════════════════════════════════════════
 // NAVIGATION
 // ══════════════════════════════════════════
 const LESSON_NAMES = [
@@ -1461,19 +1489,39 @@ const LESSON_NAMES = [
 const LESSON_PROGRESS = [0,0,0,0,0,0];
 
 function showLesson(idx) {
+  if (typeof idx !== 'number' || idx < 0 || idx >= LESSON_NAMES.length) {
+    console.error('[showLesson] Invalid lesson index:', idx);
+    return;
+  }
   document.querySelectorAll('.lesson').forEach((l,i)=>l.classList.toggle('on',i===idx));
   document.querySelectorAll('.lnav-btn').forEach((b,i)=>{
     b.classList.remove('active');
     if(i===idx) b.classList.add('active');
   });
-  document.getElementById('progLabel').textContent = LESSON_NAMES[idx];
-  document.getElementById('progFill').style.width = ((idx+1)/6*100)+'%';
+  var progLabel = getEl('progLabel');
+  if (progLabel) progLabel.textContent = LESSON_NAMES[idx];
+  var progFill = getEl('progFill');
+  if (progFill) progFill.style.width = ((idx+1)/6*100)+'%';
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function goTab(lessonIdx, tabIdx) {
-  const secs = document.querySelectorAll('#l'+lessonIdx+' .sec');
-  const tabs = document.querySelectorAll('#l'+lessonIdx+'tabs .tab');
+  var lessonEl = getEl('l'+lessonIdx);
+  if (!lessonEl) {
+    console.error('[goTab] Lesson element not found: l' + lessonIdx);
+    return;
+  }
+  var secs = lessonEl.querySelectorAll('.sec');
+  var tabsContainer = getEl('l'+lessonIdx+'tabs');
+  if (!tabsContainer) {
+    console.error('[goTab] Tabs container not found: l' + lessonIdx + 'tabs');
+    return;
+  }
+  var tabs = tabsContainer.querySelectorAll('.tab');
+  if (tabIdx < 0 || tabIdx >= secs.length) {
+    console.error('[goTab] Invalid tab index:', tabIdx, 'for lesson', lessonIdx, '(max:', secs.length - 1, ')');
+    return;
+  }
   secs.forEach((s,i)=>s.classList.toggle('on',i===tabIdx));
   tabs.forEach((t,i)=>t.classList.toggle('on',i===tabIdx));
   window.scrollTo({top:0,behavior:'smooth'});
@@ -1485,16 +1533,29 @@ function goTab(lessonIdx, tabIdx) {
 const vizState = {};
 
 function vq(prefix, qIdx, chosen, correct, explanation) {
-  const key = prefix;
+  var key = prefix;
   if(!vizState[key]) vizState[key] = {total:0, correct:0};
-  const totalQ = prefix==='l0' ? 5 : 4;
-  const opts = document.querySelectorAll('#'+prefix+'vq'+qIdx+'opts .vq-opt');
+  var totalQ = prefix==='l0' ? 5 : 4;
+  var optsContainer = getEl(prefix+'vq'+qIdx+'opts');
+  if (!optsContainer) {
+    console.error('[vq] Options container not found:', prefix+'vq'+qIdx+'opts');
+    return;
+  }
+  var opts = optsContainer.querySelectorAll('.vq-opt');
+  if (opts.length === 0) {
+    console.error('[vq] No option buttons found in:', prefix+'vq'+qIdx+'opts');
+    return;
+  }
   opts.forEach((o,i)=>{
     o.disabled=true; o.style.cursor='default';
     if(i===correct){o.style.borderColor='var(--bull)';o.style.background='var(--bull-bg)';o.style.color='var(--bull)';}
     else if(i===chosen&&chosen!==correct){o.style.borderColor='var(--bear)';o.style.background='var(--bear-bg)';o.style.color='var(--bear)';}
   });
-  const exp=document.getElementById(prefix+'vq'+qIdx+'exp');
+  var exp = getEl(prefix+'vq'+qIdx+'exp');
+  if (!exp) {
+    console.error('[vq] Explanation element not found:', prefix+'vq'+qIdx+'exp');
+    return;
+  }
   exp.textContent=(chosen===correct?'✅ ':'❌ ')+explanation;
   exp.className='vq-exp show';
   exp.style.background=chosen===correct?'var(--bull-bg)':'var(--bear-bg)';
@@ -1502,12 +1563,16 @@ function vq(prefix, qIdx, chosen, correct, explanation) {
   vizState[key].total++;
   if(chosen===correct) vizState[key].correct++;
   if(vizState[key].total===totalQ){
-    const sc=document.getElementById(prefix+'vizResult'); if(!sc)return;
+    var sc = getEl(prefix+'vizResult');
+    if(!sc){
+      console.error('[vq] Result container not found:', prefix+'vizResult');
+      return;
+    }
     sc.style.display='block';
-    const n=vizState[key].correct;
-    document.getElementById(prefix+'vizNum').textContent=n+'/'+totalQ;
-    document.getElementById(prefix+'vizNum').style.color=n>=totalQ-1?'var(--bull)':n>=totalQ-2?'var(--warn)':'var(--bear)';
-    document.getElementById(prefix+'vizMsg').textContent=n>=totalQ-1?'🏆 Отлично! Видишь структуру с первого взгляда.':n>=totalQ-2?'⚡ Хорошо. Повтори 1-2 темы.':'📖 Вернись к теории.';
+    var n=vizState[key].correct;
+    setTextIfExists(prefix+'vizNum', n+'/'+totalQ);
+    setStyleIfExists(prefix+'vizNum', 'color', n>=totalQ-1?'var(--bull)':n>=totalQ-2?'var(--warn)':'var(--bear)');
+    setTextIfExists(prefix+'vizMsg', n>=totalQ-1?'🏆 Отлично! Видишь структуру с первого взгляда.':n>=totalQ-2?'⚡ Хорошо. Повтори 1-2 темы.':'📖 Вернись к теории.');
   }
 }
 
@@ -1515,31 +1580,57 @@ function vq(prefix, qIdx, chosen, correct, explanation) {
 // SIMULATOR
 // ══════════════════════════════════════════
 function calcSim() {
-  const dep=parseFloat(document.getElementById('simDeposit').value)||1000;
-  const riskPct=parseFloat(document.getElementById('simRisk').value)||1;
-  const entry=parseFloat(document.getElementById('simEntry').value)||0;
-  const stop=parseFloat(document.getElementById('simStop').value)||0;
-  if(!entry||!stop||entry===stop) return;
-  const riskUSD=dep*riskPct/100;
-  const diff=Math.abs(entry-stop);
-  const size=riskUSD/diff;
-  const pos=size*entry;
-  const isLong=entry>stop;
-  const tp2=isLong?entry+diff*2:entry-diff*2;
-  const tp3=isLong?entry+diff*3:entry-diff*3;
-  const stopPct=(diff/entry*100).toFixed(2);
-  document.getElementById('simRiskUSD').textContent='$'+riskUSD.toFixed(2);
-  document.getElementById('simSize').textContent=size.toFixed(4)+' BTC';
-  document.getElementById('simPos').textContent='$'+pos.toFixed(0);
-  document.getElementById('simTP2').textContent='$'+tp2.toFixed(0);
-  document.getElementById('simTP3').textContent='$'+tp3.toFixed(0);
-  document.getElementById('simStopPct').textContent=(isLong?'-':'+')+stopPct+'%';
-  const warn=document.getElementById('simWarning');
-  if(pos>dep*5){
-    warn.style.display='block';
-    warn.style.background='var(--bear-bg)';warn.style.color='var(--bear)';warn.style.border='1px solid #ef444430';warn.style.borderRadius='8px';warn.style.padding='10px';
-    warn.textContent='⚠️ Позиция очень большая относительно депозита ('+((pos/dep).toFixed(1))+'x). Стоп может быть слишком близко.';
-  } else { warn.style.display='none'; }
+  var depEl = document.getElementById('simDeposit');
+  var riskEl = document.getElementById('simRisk');
+  var entryEl = document.getElementById('simEntry');
+  var stopEl = document.getElementById('simStop');
+  if (!depEl || !riskEl || !entryEl || !stopEl) return;
+  var dep=parseFloat(depEl.value);
+  var riskPct=parseFloat(riskEl.value);
+  var entry=parseFloat(entryEl.value);
+  var stop=parseFloat(stopEl.value);
+  var warn=document.getElementById('simWarning');
+  if (isNaN(dep) || dep <= 0) {
+    if (warn) { warn.style.display='block'; warn.style.background='var(--bear-bg)';warn.style.color='var(--bear)';warn.style.border='1px solid #ef444430';warn.style.borderRadius='8px';warn.style.padding='10px'; warn.textContent='⚠️ Введите корректный депозит (положительное число).'; }
+    return;
+  }
+  if (isNaN(riskPct) || riskPct <= 0 || riskPct > 100) {
+    if (warn) { warn.style.display='block'; warn.style.background='var(--bear-bg)';warn.style.color='var(--bear)';warn.style.border='1px solid #ef444430';warn.style.borderRadius='8px';warn.style.padding='10px'; warn.textContent='⚠️ Риск должен быть от 0.01% до 100%.'; }
+    return;
+  }
+  if (isNaN(entry) || entry <= 0) {
+    if (warn) { warn.style.display='block'; warn.style.background='var(--bear-bg)';warn.style.color='var(--bear)';warn.style.border='1px solid #ef444430';warn.style.borderRadius='8px';warn.style.padding='10px'; warn.textContent='⚠️ Введите корректную цену входа.'; }
+    return;
+  }
+  if (isNaN(stop) || stop <= 0) {
+    if (warn) { warn.style.display='block'; warn.style.background='var(--bear-bg)';warn.style.color='var(--bear)';warn.style.border='1px solid #ef444430';warn.style.borderRadius='8px';warn.style.padding='10px'; warn.textContent='⚠️ Введите корректную цену стопа.'; }
+    return;
+  }
+  if (entry === stop) {
+    if (warn) { warn.style.display='block'; warn.style.background='var(--bear-bg)';warn.style.color='var(--bear)';warn.style.border='1px solid #ef444430';warn.style.borderRadius='8px';warn.style.padding='10px'; warn.textContent='⚠️ Цена входа и стопа не могут совпадать.'; }
+    return;
+  }
+  var riskUSD=dep*riskPct/100;
+  var diff=Math.abs(entry-stop);
+  var size=riskUSD/diff;
+  var pos=size*entry;
+  var isLong=entry>stop;
+  var tp2=isLong?entry+diff*2:entry-diff*2;
+  var tp3=isLong?entry+diff*3:entry-diff*3;
+  var stopPct=(diff/entry*100).toFixed(2);
+  setTextIfExists('simRiskUSD', '$'+riskUSD.toFixed(2));
+  setTextIfExists('simSize', size.toFixed(4)+' BTC');
+  setTextIfExists('simPos', '$'+pos.toFixed(0));
+  setTextIfExists('simTP2', '$'+tp2.toFixed(0));
+  setTextIfExists('simTP3', '$'+tp3.toFixed(0));
+  setTextIfExists('simStopPct', (isLong?'-':'+')+stopPct+'%');
+  if (warn) {
+    if(pos>dep*5){
+      warn.style.display='block';
+      warn.style.background='var(--bear-bg)';warn.style.color='var(--bear)';warn.style.border='1px solid #ef444430';warn.style.borderRadius='8px';warn.style.padding='10px';
+      warn.textContent='⚠️ Позиция очень большая относительно депозита ('+((pos/dep).toFixed(1))+'x). Стоп может быть слишком близко.';
+    } else { warn.style.display='none'; }
+  }
 }
 setTimeout(calcSim,100);
 
@@ -1638,22 +1729,37 @@ const EXAMS = [
 const examState = {};
 
 function startExam(lessonIdx) {
+  if (lessonIdx < 0 || lessonIdx >= EXAMS.length || !EXAMS[lessonIdx]) {
+    console.error('[startExam] Invalid lesson index or missing exam data:', lessonIdx);
+    return;
+  }
   examState[lessonIdx] = {q:0, score:0};
-  const introId = 'l'+lessonIdx+'examIntro';
-  const intro = document.getElementById(introId);
+  var intro = document.getElementById('l'+lessonIdx+'examIntro');
   if(intro) intro.style.display='none';
-  const res = document.getElementById('l'+lessonIdx+'examResult');
+  var res = document.getElementById('l'+lessonIdx+'examResult');
   if(res) res.style.display='none';
   renderExamQ(lessonIdx);
 }
 
 function renderExamQ(lessonIdx) {
-  const state = examState[lessonIdx];
-  const area = document.getElementById('l'+lessonIdx+'examArea');
-  const questions = EXAMS[lessonIdx];
+  var state = examState[lessonIdx];
+  if (!state) {
+    console.error('[renderExamQ] Exam not started for lesson:', lessonIdx);
+    return;
+  }
+  var area = getEl('l'+lessonIdx+'examArea');
+  if (!area) {
+    console.error('[renderExamQ] Exam area not found: l' + lessonIdx + 'examArea');
+    return;
+  }
+  var questions = EXAMS[lessonIdx];
+  if (!questions) {
+    console.error('[renderExamQ] No questions for lesson:', lessonIdx);
+    return;
+  }
   if(state.q >= questions.length){ showExamResult(lessonIdx); return; }
-  const q = questions[state.q];
-  const letters = ['A','B','C','D'];
+  var q = questions[state.q];
+  var letters = ['A','B','C','D'];
   area.innerHTML = `
     <div class="q-card">
       <div class="q-head">
@@ -1669,39 +1775,67 @@ function renderExamQ(lessonIdx) {
 }
 
 function answerQ(lessonIdx, chosen) {
-  const state = examState[lessonIdx];
-  const questions = EXAMS[lessonIdx];
-  const q = questions[state.q];
-  document.querySelectorAll('#l'+lessonIdx+'examArea .q-opt').forEach(b=>b.disabled=true);
-  const exp = document.getElementById('l'+lessonIdx+'qexp');
+  var state = examState[lessonIdx];
+  if (!state) {
+    console.error('[answerQ] Exam not started for lesson:', lessonIdx);
+    return;
+  }
+  var questions = EXAMS[lessonIdx];
+  if (!questions || state.q >= questions.length) {
+    console.error('[answerQ] Invalid question state for lesson:', lessonIdx);
+    return;
+  }
+  var q = questions[state.q];
+  document.querySelectorAll('#l'+lessonIdx+'examArea .q-opt').forEach(function(b){b.disabled=true;});
+  var exp = document.getElementById('l'+lessonIdx+'qexp');
+  var chosenBtn = document.getElementById('l'+lessonIdx+'qo'+chosen);
+  var correctBtn = document.getElementById('l'+lessonIdx+'qo'+q.c);
   if(chosen===q.c){
     state.score++;
-    document.getElementById('l'+lessonIdx+'qo'+chosen).classList.add('ok');
-    exp.className='q-exp show ok-e';
+    if (chosenBtn) chosenBtn.classList.add('ok');
+    if (exp) exp.className='q-exp show ok-e';
   } else {
-    document.getElementById('l'+lessonIdx+'qo'+chosen).classList.add('no');
-    document.getElementById('l'+lessonIdx+'qo'+q.c).classList.add('ok');
-    exp.className='q-exp show no-e';
+    if (chosenBtn) chosenBtn.classList.add('no');
+    if (correctBtn) correctBtn.classList.add('ok');
+    if (exp) exp.className='q-exp show no-e';
   }
   state.q++;
-  setTimeout(()=>renderExamQ(lessonIdx), 2800);
+  setTimeout(function(){renderExamQ(lessonIdx);}, 2800);
 }
 
 function showExamResult(lessonIdx) {
-  document.getElementById('l'+lessonIdx+'examArea').innerHTML='';
-  const r = document.getElementById('l'+lessonIdx+'examResult');
+  var areaEl = document.getElementById('l'+lessonIdx+'examArea');
+  if (areaEl) areaEl.innerHTML='';
+  var r = getEl('l'+lessonIdx+'examResult');
+  if (!r) {
+    console.error('[showExamResult] Result container not found: l' + lessonIdx + 'examResult');
+    return;
+  }
   r.style.display='block';
-  const sc = examState[lessonIdx].score;
-  const total = EXAMS[lessonIdx].length;
-  const threshold = lessonIdx===5 ? 12 : 8;
-  const passed = sc >= threshold;
-  let clr,verdict,stars;
+  var examData = examState[lessonIdx];
+  if (!examData) {
+    console.error('[showExamResult] No exam state for lesson:', lessonIdx);
+    return;
+  }
+  var sc = examData.score;
+  var examQuestions = EXAMS[lessonIdx];
+  if (!examQuestions) {
+    console.error('[showExamResult] No exam questions for lesson:', lessonIdx);
+    return;
+  }
+  var total = examQuestions.length;
+  var threshold = lessonIdx===5 ? 12 : 8;
+  var passed = sc >= threshold;
+  var clr,verdict,stars;
   if(sc>=total-1){clr='var(--bull)';verdict='🏆 Блестяще! Материал полностью усвоен.';stars='⭐⭐⭐⭐⭐';}
   else if(passed){clr='var(--bull)';verdict=lessonIdx<5?'✅ Отлично! Допуск к следующему уроку получен.':'✅ Курс пройден! Ты освоил базу SMC.';stars='⭐⭐⭐⭐';}
   else if(sc>=threshold-2){clr='var(--warn)';verdict='⚠️ Почти! Нужно '+threshold+'/'+total+'. Повтори слабые темы.';stars='⭐⭐⭐';}
   else{clr='var(--bear)';verdict='❌ Нужно больше практики. Вернись к теории.';stars='⭐';}
   if(passed && lessonIdx<5) {
-    document.querySelectorAll('.lnav-btn')[lessonIdx].classList.add('done');
+    var navBtns = document.querySelectorAll('.lnav-btn');
+    if (navBtns[lessonIdx]) {
+      navBtns[lessonIdx].classList.add('done');
+    }
   }
   r.innerHTML=`
     <div class="card">
